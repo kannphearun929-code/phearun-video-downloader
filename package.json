@@ -1,0 +1,10 @@
+{
+  "name": "phearun-video-downloader",
+  "version": "3.0.0",
+  "private": true,
+  "description": "PHEARUN Video Downloader starter with configurable authorized provider",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

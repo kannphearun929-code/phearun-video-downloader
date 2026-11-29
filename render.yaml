@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: phearun-video-downloader
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: PROVIDER_API_URL
+        sync: false
+      - key: PROVIDER_API_KEY
+        sync: false
