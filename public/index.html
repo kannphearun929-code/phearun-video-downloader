@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHEARUN VIDEO DOWNLOADER</title>
+<style>
+:root{--bg:#090d18;--panel:#121a2b;--line:#26334d;--muted:#9eabc2;--text:#f5f7ff;--blue:#3985ff;--cyan:#22d3ee;--green:#20c997}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#172b50 0,#090d18 55%);font-family:system-ui,-apple-system,"Noto Sans Khmer",sans-serif;color:var(--text);padding:28px 16px}
+.wrap{max-width:760px;margin:auto}
+.brand{text-align:center;margin:18px 0 28px}
+.logo{width:66px;height:66px;border-radius:20px;margin:auto auto 14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--cyan));font-size:30px;box-shadow:0 12px 35px #1684ff55}
+h1{font-size:clamp(23px,5vw,34px);margin:0;letter-spacing:.4px}
+.brand p{color:var(--muted);margin:9px 0 0}
+.card{background:#111a2bed;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 24px 70px #0006}
+.platforms{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.platform{border:1px solid var(--line);border-radius:14px;padding:14px;background:#0c1423;color:var(--text);font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px}
+.platform span{font-size:22px}
+.platform.active{border-color:var(--blue);background:#162b4d}
+label{display:block;font-weight:700;margin:0 0 9px}
+.inputrow{display:flex;gap:9px}
+.inputrow input{min-width:0;flex:1;background:#080f1c;border:1px solid #34425d;border-radius:12px;padding:15px;color:white;font-size:15px;outline:none}
+.inputrow input:focus{border-color:var(--cyan)}
+button{border:0;border-radius:12px;padding:13px 17px;font-weight:800;cursor:pointer;color:white;background:var(--blue);font-size:14px}
+.copy{background:#263650}
+.download{width:100%;margin-top:14px;padding:16px;background:linear-gradient(90deg,#2877f5,#16b9cf);font-size:16px}
+.download:disabled{opacity:.45;cursor:not-allowed}
+.status{margin-top:14px;padding:12px 14px;border-radius:11px;background:#0a1322;border:1px solid var(--line);color:var(--muted);font-size:14px;min-height:46px}
+.help{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.step{background:#0b1423;border:1px solid var(--line);padding:13px;border-radius:13px;text-align:center;color:var(--muted);font-size:13px}
+.step b{display:block;color:white;font-size:19px;margin-bottom:6px}
+.api{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.api summary{cursor:pointer;color:#b9c8e3;font-weight:700}
+.api p,.note{font-size:12px;color:var(--muted);line-height:1.7}
+.api input{width:100%;margin-top:10px;background:#080f1c;border:1px solid #34425d;border-radius:10px;padding:12px;color:white}
+footer{text-align:center;color:#74829a;font-size:12px;margin:22px 0 8px}
+@media(max-width:520px){.inputrow{flex-direction:column}.inputrow button{width:100%}.help{grid-template-columns:1fr}.platforms{gap:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="brand">
+<div class="logo">⬇</div>
+<h1>PHEARUN VIDEO DOWNLOADER</h1>
+<p>ទាញយកវីដេអូ TikTok និង Facebook តាមរយៈ Link</p>
+</header>
+<main class="card">
+<div class="platforms">
+<button class="platform active" id="tt" type="button" onclick="choose('tiktok')"><span>♪</span> TikTok</button>
+<button class="platform" id="fb" type="button" onclick="choose('facebook')"><span>f</span> Facebook</button>
+</div>
+<label for="url">បញ្ចូល Link វីដេអូរបស់អ្នក</label>
+<div class="inputrow">
+<input id="url" type="url" placeholder="Paste TikTok ឬ Facebook video link..." autocomplete="url">
+<button class="copy" type="button" onclick="pasteLink()">Paste Link</button>
+</div>
+<button class="download" id="download" type="button" onclick="downloadVideo()">⬇ ចាប់ផ្តើមទាញយកវីដេអូ</button>
+<div class="status" id="status" role="status">សូម Paste Link វីដេអូ ដើម្បីចាប់ផ្ដើម។</div>
+<div class="help">
+<div class="step"><b>①</b>Copy Link វីដេអូ</div>
+<div class="step"><b>②</b>Paste Link នៅទីនេះ</div>
+<div class="step"><b>③</b>ចុច Download Video</div>
+</div>
+<details class="api">
+<summary>ការកំណត់ Backend/API (សម្រាប់អ្នកអភិវឌ្ឍន៍)</summary>
+<p>ដាក់ URL របស់ Backend API ដែលអ្នកបានរៀបចំ។ API គួរតែទទួល JSON {"url":"..."} ហើយឆ្លើយតប JSON មាន downloadUrl ឬ videoUrl។ កុំដាក់ API secret/token សម្ងាត់នៅក្នុង HTML ខាងមុខនេះ។</p>
+<input id="api" type="url" placeholder="https://your-server.example/api/download">
+<p>API ត្រូវគោរពសិទ្ធិម្ចាស់មាតិកា និងលក្ខខណ្ឌរបស់ TikTok/Facebook។</p>
+</details>
+<p class="note">ប្រើសម្រាប់វីដេអូដែលអ្នកជាម្ចាស់ ឬមានការអនុញ្ញាតឱ្យទាញយកប៉ុណ្ណោះ។ គេហទំព័រនេះមិនរំលងការការពារ ឬការកំណត់សិទ្ធិរបស់ Platform ទេ។</p>
+</main>
+<footer>© 2026 PHEARUN AI TOOLS · Demo website template</footer>
+</div>
+<script>
+let platform='tiktok';
+const urlInput=document.getElementById('url');
+const statusBox=document.getElementById('status');
+function setStatus(msg){statusBox.textContent=msg}
+function choose(p){
+ platform=p;
+ document.getElementById('tt').classList.toggle('active',p==='tiktok');
+ document.getElementById('fb').classList.toggle('active',p==='facebook');
+ setStatus('បានជ្រើសរើស '+(p==='tiktok'?'TikTok':'Facebook')+'។ សូម Paste Link វីដេអូ។');
+}
+function detectPlatform(u){
+ if(/(^|\.)tiktok\.com|(^|\.)vm\.tiktok\.com/i.test(u)) return 'tiktok';
+ if(/(^|\.)facebook\.com|(^|\.)fb\.watch|(^|\.)m\.facebook\.com/i.test(u)) return 'facebook';
+ return '';
+}
+async function pasteLink(){
+ try{
+ const t=await navigator.clipboard.readText();
+ urlInput.value=t;
+ const p=detectPlatform(t);
+ if(p)choose(p);
+ setStatus('បាន Paste Link រួចរាល់។');
+ }
+ catch(e){
+ urlInput.focus();
+ setStatus('សូមចុចឱ្យជាប់ក្នុងប្រអប់ រួចជ្រើសរើស Paste។');
+ }
+}
+async function downloadVideo(){
+ const u=urlInput.value.trim();
+ if(!u){setStatus('សូមបញ្ចូល Link ជាមុនសិន។');return}
+ let parsed;
+ try{parsed=new URL(u)}catch(e){setStatus('Link មិនត្រឹមត្រូវទេ។');return}
+ const p=detectPlatform(u);
+ if(!p){setStatus('សូមប្រើ Link ពី TikTok ឬ Facebook ប៉ុណ្ណោះ។');return}
+ platform=p;
+ choose(p);
+ const api=document.getElementById('api').value.trim();
+ if(!api){
+ setStatus('បានទទួល Link ហើយ! ដើម្បីទាញយកវីដេអូពិតប្រាកដ សូមភ្ជាប់ Backend/API ជាមុនសិន។');
+ return;
+ }
+ const btn=document.getElementById('download');
+ btn.disabled=true;
+ setStatus('កំពុងផ្ញើ Link ទៅ Backend...');
+ try{
+ const res=await fetch(api,{
+ method:'POST',
+ headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({url:u,platform:p})
+ });
+ if(!res.ok)throw new Error('API error '+res.status);
+ const data=await res.json();
+ const fileUrl=data.downloadUrl||data.videoUrl;
+ if(!fileUrl)throw new Error('API response មិនមាន downloadUrl/videoUrl');
+ const a=document.createElement('a');
+ a.href=fileUrl;
+ a.target='_blank';
+ a.rel='noopener';
+ a.download='';
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setStatus('បានទទួល Link ទាញយកពី Backend។ ប្រសិនបើមិនចាប់ផ្ដើម សូមបើក Link ក្នុង Tab ថ្មី។');
+ }catch(e){
+ setStatus('មិនអាចទាញយកបានទេ៖ '+e.message+'. សូមពិនិត្យ Backend/API និង CORS។');
+ }finally{
+ btn.disabled=false;
+ }
+}
+urlInput.addEventListener('input',()=>{
+ const p=detectPlatform(urlInput.value.trim());
+ if(p)choose(p);
+});
+</script>
+</body>
+</html>
